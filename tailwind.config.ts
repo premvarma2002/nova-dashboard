@@ -51,11 +51,43 @@ export default {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        brand: {
+          primary: {
+            50: "var(--brand-primary-50)",
+            400: "var(--brand-primary-400)",
+          },
+          gray: {
+            200: "var(--brand-gray-200)",
+            700: "var(--brand-gray-700)",
+            950: "var(--brand-gray-950)",
+          },
+          orange: {
+            50: "var(--brand-orange-50)",
+            400: "var(--brand-orange-400)",
+          },
+          red: {
+            50: "var(--brand-red-50)",
+            400: "var(--brand-red-400)",
+          },
+        },
+        text: {
+          primary: "var(--text-primary)",
+          secondary: "var(--text-secondary)",
+          placeholder: "var(--text-placeholder)",
+        },
+        bg: {
+          primary: "var(--bg-primary)",
+          tertiary: "var(--bg-tertiary)",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      fontFamily: {
+        inter: ["var(--font-inter)", "Inter", "sans-serif"],
+        "sf-pro": ["SF Pro", "system-ui", "sans-serif"],
       },
     },
   },
