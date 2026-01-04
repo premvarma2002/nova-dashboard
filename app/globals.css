@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -29,7 +31,27 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
+
+    /* Figma Design Colors */
+    --bg-primary: #FFFFFF;
+    --bg-tertiary: #F8F8F9;
+    --brand-primary-400: #A280FF;
+    --brand-primary-50: #F5F2FF;
+    --text-placeholder: #CED4DA;
+    --brand-gray-200: #E8E8E8;
+    --brand-gray-700: #8C8C8C;
+    --text-secondary: #6C757D;
+    --brand-orange-50: #FFFBEA;
+    --brand-orange-400: #FFB91B;
+    --text-primary: #212529;
+    --brand-red-50: #FFF2F1;
+    --brand-red-400: #FF6C64;
+    --brand-gray-950: #202020;
+    --neutral-gray-dark-900: #343A40;
+
+    --font-inter: 'Inter', -apple-system, Roboto, Helvetica, sans-serif;
   }
+
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -63,6 +85,6 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-inter;
   }
 }
