@@ -1,4 +1,5 @@
 import { Sidebar } from "@/components/dashboard/sidebar";
+import { MobileSidebar } from "@/components/dashboard/mobile-sidebar";
 import { TopNavigation } from "@/components/dashboard/top-navigation";
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
@@ -9,7 +10,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const supabase = await createClient();
-  
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -27,9 +28,16 @@ export default async function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-bg-tertiary">
+      {/* Desktop Sidebar */}
       <Sidebar />
+
+      {/* Mobile Sidebar */}
+      <MobileSidebar />
+
+      {/* Top Navigation */}
       <TopNavigation user={userData} />
-      
+
+      {/* Main Content */}
       <main className="lg:ml-[312px] pt-[94px] min-h-screen">
         {children}
       </main>
