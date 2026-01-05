@@ -52,16 +52,16 @@ export function Sidebar() {
           {navigation.map((item) => {
             const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
             const Icon = item.icon;
-            
+
             return (
               <Link
                 key={item.name}
                 href={item.href}
                 className={cn(
                   "flex items-center gap-3 px-3 py-3 rounded-xl text-[15px] font-semibold transition-all",
-                  isActive 
-                    ? "bg-brand-primary-50 text-brand-primary-400" 
-                    : "text-text-placeholder hover:bg-gray-50"
+                  isActive
+                    ? "bg-brand-primary-50 text-brand-primary-400"
+                    : "text-brand-gray-700 hover:bg-gray-50"
                 )}
               >
                 <Icon className="w-6 h-6" />
