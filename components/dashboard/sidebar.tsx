@@ -77,7 +77,7 @@ export function Sidebar() {
           
           <Link
             href="/dashboard/settings"
-            className="flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] font-semibold text-text-placeholder hover:bg-gray-50 transition-all"
+            className="flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] font-semibold text-brand-gray-700 hover:bg-gray-50 transition-all"
           >
             <div className="flex items-center gap-3">
               <Settings className="w-6 h-6" />
