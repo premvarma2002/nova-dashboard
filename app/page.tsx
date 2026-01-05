@@ -7,10 +7,13 @@ import { PromoCard } from "@/components/dashboard/promo-card";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { MobileSidebar } from "@/components/dashboard/mobile-sidebar";
 import { TopNavigation } from "@/components/dashboard/top-navigation";
+import { DashboardUser } from "@/components/dashboard/dashboard-user";
 import { getDashboardData } from "@/lib/actions/dashboard";
+import { Suspense } from "react";
 
-export default async function Home() {
+async function HomeContent() {
   const dashboardData = await getDashboardData();
+  const user = await DashboardUser();
 
   return (
     <div className="min-h-screen bg-bg-tertiary">
@@ -21,7 +24,7 @@ export default async function Home() {
       <MobileSidebar />
 
       {/* Top Navigation */}
-      <TopNavigation />
+      <TopNavigation user={user} />
 
       {/* Main Content */}
       <main className="lg:ml-[312px] pt-[94px] min-h-screen">
@@ -78,5 +81,33 @@ export default async function Home() {
         </div>
       </main>
     </div>
+  );
+}
+
+function HomeFallback() {
+  return (
+    <div className="min-h-screen bg-bg-tertiary">
+      <Sidebar />
+      <MobileSidebar />
+      <div className="lg:ml-[312px] pt-[94px] min-h-screen">
+        <div className="p-6">
+          <div className="animate-pulse">
+            <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
+            <div className="space-y-4">
+              <div className="h-32 bg-gray-200 rounded"></div>
+              <div className="h-32 bg-gray-200 rounded"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <Suspense fallback={<HomeFallback />}>
+      <HomeContent />
+    </Suspense>
   );
 }
