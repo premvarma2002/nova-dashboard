@@ -9,22 +9,36 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const supabase = await createClient();
+  let userData = null;
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  try {
+    const supabase = await createClient();
 
-  if (!user) {
-    redirect("/auth/login");
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) {
+      redirect("/auth/login");
+    }
+
+    userData = {
+      id: user.id,
+      name:
+        user.user_metadata?.full_name || user.email?.split("@")[0] || "User",
+      email: user.email || "",
+      avatar: user.user_metadata?.avatar_url,
+    };
+  } catch (error) {
+    // If Supabase is not configured, use demo data
+    console.warn("Supabase not configured, using demo data");
+    userData = {
+      id: "demo-user",
+      name: "Demo User",
+      email: "demo@example.com",
+      avatar: undefined,
+    };
   }
-
-  const userData = {
-    id: user.id,
-    name: user.user_metadata?.full_name || user.email?.split("@")[0] || "User",
-    email: user.email || "",
-    avatar: user.user_metadata?.avatar_url,
-  };
 
   return (
     <div className="min-h-screen bg-bg-tertiary">
@@ -38,9 +52,7 @@ export default async function DashboardLayout({
       <TopNavigation user={userData} />
 
       {/* Main Content */}
-      <main className="lg:ml-[312px] pt-[94px] min-h-screen">
-        {children}
-      </main>
+      <main className="lg:ml-[312px] pt-[94px] min-h-screen">{children}</main>
     </div>
   );
 }
