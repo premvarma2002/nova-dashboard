@@ -1,55 +1,61 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { hasEnvVars } from "@/lib/utils";
-import Link from "next/link";
+import { Sidebar } from "@/components/dashboard/sidebar";
+import { MobileSidebar } from "@/components/dashboard/mobile-sidebar";
+import { TopNavigation } from "@/components/dashboard/top-navigation";
+import { DashboardUser } from "@/components/dashboard/dashboard-user";
 import { Suspense } from "react";
 
-export default function ProtectedLayout({
+async function DashboardContent({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const user = await DashboardUser();
+
+  return (
+    <div className="min-h-screen bg-bg-tertiary">
+      {/* Desktop Sidebar */}
+      <Sidebar />
+
+      {/* Mobile Sidebar */}
+      <MobileSidebar />
+
+      {/* Top Navigation */}
+      <TopNavigation user={user} />
+
+      {/* Main Content */}
+      <main className="lg:ml-[312px] pt-[94px] min-h-screen">{children}</main>
+    </div>
+  );
+}
+
+export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-5xl flex justify-between items-center p-3 px-5 text-sm">
-            <div className="flex gap-5 items-center font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? (
-              <EnvVarWarning />
-            ) : (
-              <Suspense>
-                <AuthButton />
-              </Suspense>
-            )}
-          </div>
-        </nav>
-        <div className="flex-1 flex flex-col gap-20 max-w-5xl p-5">
-          {children}
-        </div>
+    <Suspense fallback={<DashboardLayoutFallback />}>
+      <DashboardContent>{children}</DashboardContent>
+    </Suspense>
+  );
+}
 
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
+function DashboardLayoutFallback() {
+  return (
+    <div className="min-h-screen bg-bg-tertiary">
+      <Sidebar />
+      <MobileSidebar />
+      <div className="lg:ml-[312px] pt-[94px] min-h-screen">
+        <div className="p-6">
+          <div className="animate-pulse">
+            <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
+            <div className="space-y-4">
+              <div className="h-32 bg-gray-200 rounded"></div>
+              <div className="h-32 bg-gray-200 rounded"></div>
+            </div>
+          </div>
+        </div>
       </div>
-    </main>
+    </div>
   );
 }
