@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { TrendingUp, TrendingDown, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface Product {
   id: string;
@@ -19,12 +20,12 @@ interface ProductTableProps {
 
 export function ProductTable({ products }: ProductTableProps) {
   return (
-    <div className="bg-white rounded-xl overflow-hidden">
+    <div className="bg-bg-primary dark:bg-bg-primary rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-brand-gray-200 bg-bg-tertiary">
-              <th className="px-6 py-4 text-left text-[13px] font-semibold text-text-secondary">
+            <tr className="border-b border-brand-gray-200 dark:border-brand-gray-200 bg-bg-tertiary dark:bg-[#2a2a2a]">
+              <th className="px-6 py-4 text-left text-[13px] font-semibold text-text-secondary dark:text-gray-400">
                 Product Name
               </th>
               <th className="px-6 py-4 text-left text-[13px] font-semibold text-text-secondary">
@@ -46,7 +47,7 @@ export function ProductTable({ products }: ProductTableProps) {
           </thead>
           <tbody className="divide-y divide-brand-gray-200">
             {products.map((product) => (
-              <tr key={product.id} className="hover:bg-bg-tertiary transition-colors">
+              <tr key={product.id} className="hover:bg-bg-tertiary dark:hover:bg-[#2a2a2a] transition-colors border-b border-brand-gray-200 dark:border-brand-gray-200">
                 <td className="px-6 py-4">
                   <div className="flex items-center gap-3">
                     <div className="relative w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
@@ -58,19 +59,19 @@ export function ProductTable({ products }: ProductTableProps) {
                       />
                     </div>
                     <div>
-                      <p className="text-[13px] font-semibold text-text-primary">
+                      <p className="text-[13px] font-semibold text-text-primary dark:text-gray-200">
                         {product.name}
                       </p>
                     </div>
                   </div>
                 </td>
                 <td className="px-6 py-4">
-                  <span className="text-[13px] text-text-secondary">
+                  <span className="text-[13px] text-text-secondary dark:text-gray-400">
                     {product.category}
                   </span>
                 </td>
                 <td className="px-6 py-4">
-                  <span className="text-[13px] font-semibold text-text-primary">
+                  <span className="text-[13px] font-semibold text-text-primary dark:text-gray-200">
                     ${product.price.toLocaleString()}
                   </span>
                 </td>
@@ -83,7 +84,7 @@ export function ProductTable({ products }: ProductTableProps) {
                   </span>
                 </td>
                 <td className="px-6 py-4">
-                  <span className="text-[13px] font-semibold text-text-primary">
+                  <span className="text-[13px] font-semibold text-text-primary dark:text-gray-200">
                     {product.sales.toLocaleString()}
                   </span>
                 </td>
@@ -112,8 +113,4 @@ export function ProductTable({ products }: ProductTableProps) {
       </div>
     </div>
   );
-}
-
-function cn(...classes: (string | undefined | boolean)[]) {
-  return classes.filter(Boolean).join(" ");
 }
