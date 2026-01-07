@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { 
-  Home, 
-  ShoppingBag, 
-  TrendingUp, 
-  Wallet, 
-  User, 
+import {
+  Home,
+  ShoppingBag,
+  TrendingUp,
+  Wallet,
+  User,
   Settings,
   X,
   Menu,
@@ -28,8 +28,13 @@ const navigation = [
 
 export function MobileSidebar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const { theme, setTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <>
@@ -52,7 +57,7 @@ export function MobileSidebar() {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed left-0 top-0 z-50 h-screen w-[312px] flex flex-col gap-11 bg-white p-6 transition-transform duration-300 lg:hidden",
+          "fixed left-0 top-0 z-50 h-screen w-[312px] flex flex-col gap-11 bg-white p-6 transition-transform duration-300 lg:hidden dark:bg-[#1a1a1a]",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -114,36 +119,49 @@ export function MobileSidebar() {
             </Link>
 
             {/* Theme Switcher */}
-            <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)]">
-              <button
-                onClick={() => setTheme("light")}
-                className={cn(
-                  "flex-1 flex items-center justify-center gap-1 py-2 px-0.5 rounded-[7px] transition-all",
-                  theme === "light" 
-                    ? "bg-white shadow-sm border border-black/[0.04]" 
-                    : ""
-                )}
-              >
-                <Sun className={cn("w-[18px] h-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")} />
-                <span className={cn("text-[13px] font-[590] leading-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")}>
-                  Light
-                </span>
-              </button>
-              <button
-                onClick={() => setTheme("dark")}
-                className={cn(
-                  "flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-[7px] transition-all",
-                  theme === "dark" 
-                    ? "bg-white shadow-sm border border-black/[0.04]" 
-                    : ""
-                )}
-              >
-                <Moon className={cn("w-[18px] h-[18px]", theme === "dark" ? "text-brand-primary-400" : "text-text-placeholder")} />
-                <span className={cn("text-[13px] leading-[18px]", theme === "dark" ? "text-brand-primary-400 font-[590]" : "text-text-placeholder font-normal")}>
-                  Dark
-                </span>
-              </button>
-            </div>
+            {mounted ? (
+              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)]">
+                <button
+                  onClick={() => setTheme("light")}
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-1 py-2 px-0.5 rounded-[7px] transition-all",
+                    theme === "light"
+                      ? "bg-white shadow-sm border border-black/[0.04]"
+                      : ""
+                  )}
+                >
+                  <Sun className={cn("w-[18px] h-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")} />
+                  <span className={cn("text-[13px] font-[590] leading-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")}>
+                    Light
+                  </span>
+                </button>
+                <button
+                  onClick={() => setTheme("dark")}
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-[7px] transition-all",
+                    theme === "dark"
+                      ? "bg-white shadow-sm border border-black/[0.04]"
+                      : ""
+                  )}
+                >
+                  <Moon className={cn("w-[18px] h-[18px]", theme === "dark" ? "text-brand-primary-400" : "text-text-placeholder")} />
+                  <span className={cn("text-[13px] leading-[18px]", theme === "dark" ? "text-brand-primary-400 font-[590]" : "text-text-placeholder font-normal")}>
+                    Dark
+                  </span>
+                </button>
+              </div>
+            ) : (
+              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)]">
+                <button className="flex-1 flex items-center justify-center gap-1 py-2 px-0.5 rounded-[7px]">
+                  <Sun className="w-[18px] h-[18px] text-text-placeholder" />
+                  <span className="text-[13px] font-[590] leading-[18px] text-text-placeholder">Light</span>
+                </button>
+                <button className="flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-[7px]">
+                  <Moon className="w-[18px] h-[18px] text-text-placeholder" />
+                  <span className="text-[13px] leading-[18px] text-text-placeholder font-normal">Dark</span>
+                </button>
+              </div>
+            )}
           </div>
         </nav>
       </aside>
