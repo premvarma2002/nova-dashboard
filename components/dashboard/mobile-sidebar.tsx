@@ -105,12 +105,12 @@ export function MobileSidebar() {
 
           {/* Settings & Theme */}
           <div className="flex flex-col gap-3">
-            <div className="h-[2px] bg-[#F0F0F0]"></div>
-            
+            <div className="h-[2px] bg-[#F0F0F0] dark:bg-[#3a3a3a]"></div>
+
             <Link
               href="/dashboard/settings"
               onClick={() => setIsOpen(false)}
-              className="flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] font-semibold text-text-placeholder hover:bg-gray-50 transition-all"
+              className="flex items-center justify-between gap-3 px-3 py-3 rounded-xl text-[15px] font-semibold text-text-placeholder dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#2a2a2a] transition-all"
             >
               <div className="flex items-center gap-3">
                 <Settings className="w-6 h-6" />
@@ -120,18 +120,18 @@ export function MobileSidebar() {
 
             {/* Theme Switcher */}
             {mounted ? (
-              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)]">
+              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)] dark:bg-[rgba(118,118,128,0.20)]">
                 <button
                   onClick={() => setTheme("light")}
                   className={cn(
                     "flex-1 flex items-center justify-center gap-1 py-2 px-0.5 rounded-[7px] transition-all",
                     theme === "light"
-                      ? "bg-white shadow-sm border border-black/[0.04]"
+                      ? "bg-white shadow-sm border border-black/[0.04] dark:bg-[#3a3a3a] dark:border-white/[0.1]"
                       : ""
                   )}
                 >
-                  <Sun className={cn("w-[18px] h-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")} />
-                  <span className={cn("text-[13px] font-[590] leading-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder")}>
+                  <Sun className={cn("w-[18px] h-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder dark:text-gray-500")} />
+                  <span className={cn("text-[13px] font-[590] leading-[18px]", theme === "light" ? "text-brand-primary-400" : "text-text-placeholder dark:text-gray-500")}>
                     Light
                   </span>
                 </button>
@@ -140,25 +140,25 @@ export function MobileSidebar() {
                   className={cn(
                     "flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-[7px] transition-all",
                     theme === "dark"
-                      ? "bg-white shadow-sm border border-black/[0.04]"
+                      ? "bg-white shadow-sm border border-black/[0.04] dark:bg-[#3a3a3a] dark:border-white/[0.1]"
                       : ""
                   )}
                 >
-                  <Moon className={cn("w-[18px] h-[18px]", theme === "dark" ? "text-brand-primary-400" : "text-text-placeholder")} />
-                  <span className={cn("text-[13px] leading-[18px]", theme === "dark" ? "text-brand-primary-400 font-[590]" : "text-text-placeholder font-normal")}>
+                  <Moon className={cn("w-[18px] h-[18px]", theme === "dark" ? "text-brand-primary-400" : "text-text-placeholder dark:text-gray-500")} />
+                  <span className={cn("text-[13px] leading-[18px]", theme === "dark" ? "text-brand-primary-400 font-[590]" : "text-text-placeholder dark:text-gray-500 font-normal")}>
                     Dark
                   </span>
                 </button>
               </div>
             ) : (
-              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)]">
+              <div className="flex p-[2px] justify-center items-center rounded-[9px] bg-[rgba(118,118,128,0.10)] dark:bg-[rgba(118,118,128,0.20)]">
                 <button className="flex-1 flex items-center justify-center gap-1 py-2 px-0.5 rounded-[7px]">
-                  <Sun className="w-[18px] h-[18px] text-text-placeholder" />
-                  <span className="text-[13px] font-[590] leading-[18px] text-text-placeholder">Light</span>
+                  <Sun className="w-[18px] h-[18px] text-text-placeholder dark:text-gray-500" />
+                  <span className="text-[13px] font-[590] leading-[18px] text-text-placeholder dark:text-gray-500">Light</span>
                 </button>
                 <button className="flex-1 flex items-center justify-center gap-1 py-2 px-2.5 rounded-[7px]">
-                  <Moon className="w-[18px] h-[18px] text-text-placeholder" />
-                  <span className="text-[13px] leading-[18px] text-text-placeholder font-normal">Dark</span>
+                  <Moon className="w-[18px] h-[18px] text-text-placeholder dark:text-gray-500" />
+                  <span className="text-[13px] leading-[18px] text-text-placeholder dark:text-gray-500 font-normal">Dark</span>
                 </button>
               </div>
             )}
