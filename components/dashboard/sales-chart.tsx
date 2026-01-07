@@ -26,15 +26,15 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
   };
 
   return (
-    <div className="flex flex-col gap-4.5 p-4 pb-[18px] rounded-xl bg-white">
+    <div className="flex flex-col gap-4.5 p-4 pb-[18px] rounded-xl bg-bg-primary dark:bg-bg-primary">
       {/* Header */}
       <div className="flex items-center justify-between h-[58px]">
         <div className="flex flex-col gap-0.5">
-          <h3 className="text-[15px] font-semibold leading-6 tracking-[-0.15px] text-brand-gray-700">
+          <h3 className="text-[15px] font-semibold leading-6 tracking-[-0.15px] text-brand-gray-700 dark:text-gray-400">
             Total Sales
           </h3>
           <div className="flex items-center gap-1.5">
-            <span className="text-2xl font-semibold leading-8 tracking-[-0.48px] text-brand-gray-950">
+            <span className="text-2xl font-semibold leading-8 tracking-[-0.48px] text-text-primary dark:text-white">
               {totalSales}
             </span>
             <div className="flex items-center gap-0.5 px-2.5 py-1 rounded-md bg-brand-orange-50">
@@ -47,11 +47,11 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
         </div>
 
         {/* Filter Button */}
-        <button className="flex items-center gap-1 px-5 py-3.5 rounded-lg border border-brand-gray-200 bg-white hover:bg-gray-50 transition-colors">
-          <span className="text-[13px] font-medium leading-4 tracking-[-0.13px] text-brand-gray-700">
+        <button className="flex items-center gap-1 px-5 py-3.5 rounded-lg border border-brand-gray-200 dark:border-brand-gray-200 bg-bg-primary dark:bg-bg-primary hover:bg-gray-50 dark:hover:bg-[#2a2a2a] transition-colors">
+          <span className="text-[13px] font-medium leading-4 tracking-[-0.13px] text-brand-gray-700 dark:text-gray-400">
             Weekly
           </span>
-          <ChevronDown className="w-4 h-4 text-text-placeholder" strokeWidth={1.5} />
+          <ChevronDown className="w-4 h-4 text-text-placeholder dark:text-gray-500" strokeWidth={1.5} />
         </button>
       </div>
 
@@ -60,7 +60,7 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
         {/* Y-Axis Labels */}
         <div className="flex flex-col justify-between h-full w-[31px]">
           {yAxisLabels.map((label) => (
-            <span key={label} className="text-xs font-medium leading-3 tracking-[-0.12px] text-text-placeholder">
+            <span key={label} className="text-xs font-medium leading-3 tracking-[-0.12px] text-text-placeholder dark:text-gray-500">
               {label}
             </span>
           ))}
@@ -74,8 +74,8 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
             preserveAspectRatio="none"
           >
             {/* Grid Lines */}
-            <line x1="0" y1="0" x2="0" y2="392" stroke="#F0F0F0" />
-            <line x1="0" y1="392" x2="635.5" y2="392" stroke="#F0F0F0" />
+            <line x1="0" y1="0" x2="0" y2="392" stroke="currentColor" className="text-gray-200 dark:text-gray-700" />
+            <line x1="0" y1="392" x2="635.5" y2="392" stroke="currentColor" className="text-gray-200 dark:text-gray-700" />
 
             {/* Gradient Fill */}
             <defs>
@@ -111,7 +111,7 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
 
             {/* Tooltip */}
             <g>
-              <rect x="223" y="213.5" width="51" height="23" rx="5.5" fill="#212529" />
+              <rect x="223" y="213.5" width="51" height="23" rx="5.5" fill="#212529" className="dark:fill-[#3a3a3a]" />
               <text x="248.5" y="229.364" fill="white" fontSize="12" fontWeight="500" textAnchor="middle" letterSpacing="-0.01em">
                 $176
               </text>
@@ -123,7 +123,7 @@ export function SalesChart({ data, totalSales, trend }: SalesChartProps) {
       {/* X-Axis Labels */}
       <div className="flex justify-between pl-[58px]">
         {days.map((day) => (
-          <span key={day} className="text-xs font-medium leading-3 tracking-[-0.12px] text-text-placeholder">
+          <span key={day} className="text-xs font-medium leading-3 tracking-[-0.12px] text-text-placeholder dark:text-gray-500">
             {day}
           </span>
         ))}
