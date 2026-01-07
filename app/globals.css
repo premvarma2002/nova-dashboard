@@ -77,6 +77,17 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
+
+    /* Dark mode Figma Design Colors */
+    --bg-primary: #1a1a1a;
+    --bg-tertiary: #2a2a2a;
+    --text-placeholder: #6a6a6a;
+    --brand-gray-200: #404040;
+    --brand-gray-700: #888888;
+    --text-secondary: #a0a0a0;
+    --text-primary: #e8e8e8;
+    --brand-gray-950: #0d0d0d;
+    --neutral-gray-dark-900: #1a1a1a;
   }
 }
 
