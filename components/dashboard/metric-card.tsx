@@ -18,15 +18,15 @@ export function MetricCard({ metric }: MetricCardProps) {
   const isUp = metric.trend === "up";
 
   return (
-    <div className="flex flex-col gap-3.5 p-4 pb-4 rounded-xl bg-white">
+    <div className="flex flex-col gap-3.5 p-4 pb-4 rounded-xl bg-bg-primary dark:bg-bg-primary">
       <div className="flex items-center gap-2.5">
         {/* Icon */}
-        <div className="flex items-center justify-center p-1.5 rounded-lg bg-brand-primary-50">
+        <div className="flex items-center justify-center p-1.5 rounded-lg bg-brand-primary-50 dark:bg-[#2a2a3a]">
           <Icon className="w-6 h-6 text-brand-primary-400" />
         </div>
 
         {/* Title */}
-        <h3 className="flex-1 text-[15px] font-semibold leading-6 tracking-[-0.15px] text-text-secondary">
+        <h3 className="flex-1 text-[15px] font-semibold leading-6 tracking-[-0.15px] text-text-secondary dark:text-gray-400">
           {metric.title}
         </h3>
 
@@ -50,7 +50,7 @@ export function MetricCard({ metric }: MetricCardProps) {
       </div>
 
       {/* Value */}
-      <div className="text-[32px] font-semibold leading-10 tracking-[-0.96px] text-text-primary">
+      <div className="text-[32px] font-semibold leading-10 tracking-[-0.96px] text-text-primary dark:text-white">
         {metric.value}
       </div>
     </div>
